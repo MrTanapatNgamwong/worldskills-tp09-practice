@@ -54,6 +54,8 @@ repo นี้เป็น **archive** ของงานที่ทำเส�
 
 ## วิธีรัน
 
+รายการเครื่องมือ แพ็กเกจ ฐานข้อมูล และลำดับการตั้งค่าทั้งหมดอยู่ใน [REQUIREMENTS.md](REQUIREMENTS.md)
+
 ### s1-data-analysis
 
 ```bash
