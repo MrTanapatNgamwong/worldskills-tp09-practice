@@ -49,6 +49,7 @@ pip install pandas numpy matplotlib statsmodels scikit-learn python-dateutil
 ## 4. ข้อมูลและไฟล์จากโจทย์ (ไม่ได้อยู่ในรีโปนี้)
 
 รีโปนี้เก็บเฉพาะงานที่ผมเขียนเอง ไฟล์ด้านล่างเป็นของชุดโจทย์ WSC2024 TP09 ต้องหามาวางเอง
+(ผมเก็บสำเนาไว้ใน private repo `worldskills-tp09-task` และ `worldskills-tp09-brand-assets`)
 
 | ไฟล์ | เอาไปวางที่ | ใช้ทำอะไร |
 |---|---|---|
