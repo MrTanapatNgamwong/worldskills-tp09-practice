@@ -1,6 +1,0 @@
-@Session3_HostAddress = http://localhost:5277
-
-GET {{Session3_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
