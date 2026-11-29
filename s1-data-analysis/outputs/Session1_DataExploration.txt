@@ -1,0 +1,165 @@
+Filename : sales_transactions.csv 
+
+First 5 Rows : 
+
+   transaction_id  customer_id  ... promotion_id  discount_amount
+0            8613          683  ...          NaN             0.00
+1            1144          166  ...          2.0             0.37
+2            9130          263  ...          NaN             0.00
+3            6649          576  ...          NaN             0.00
+4              88          276  ...          8.0             0.45
+
+[5 rows x 11 columns]
+
+Types : 
+
+transaction_id       int64
+customer_id          int64
+date                object
+product_id           int64
+quantity             int64
+price              float64
+payment_method      object
+channel             object
+store_id           float64
+promotion_id       float64
+discount_amount    float64
+dtype: object
+
+Missing Value : 
+
+      transaction_id  customer_id  ...  promotion_id  discount_amount
+0              False        False  ...          True            False
+1              False        False  ...         False            False
+2              False        False  ...          True            False
+3              False        False  ...          True            False
+4              False        False  ...         False            False
+...              ...          ...  ...           ...              ...
+9735           False        False  ...          True            False
+9736           False        False  ...          True            False
+9737           False        False  ...          True            False
+9738           False        False  ...          True            False
+9739           False        False  ...          True            False
+
+[9740 rows x 11 columns]
+
+
+Filename : products.csv 
+
+First 5 Rows : 
+
+   product_id                     product_name  ... active      introduced_date
+0         1.0                Tarte Tropézienne  ...   True  2018-03-25 00:00:00
+1         2.0                 tarte bourdaloue  ...    Yes  2015-10-01 00:00:00
+2         3.0                    tarte flambée  ...   True                  NaN
+3         4.0                   Tarte Normande  ...   True  2033-12-23 00:00:00
+4         5.0  Tarte au Citron Vert et Basilic  ...   True                  NaN
+
+[5 rows x 9 columns]
+
+Types : 
+
+product_id         float64
+product_name        object
+category            object
+ingredients         object
+price               object
+cost                object
+seasonal            object
+active              object
+introduced_date     object
+dtype: object
+
+Missing Value : 
+
+    product_id  product_name  category  ...  seasonal  active  introduced_date
+0        False         False     False  ...     False   False            False
+1        False         False     False  ...     False   False            False
+2        False         False      True  ...     False   False             True
+3        False         False     False  ...     False   False            False
+4        False         False     False  ...     False   False             True
+5        False         False      True  ...     False   False            False
+6         True         False     False  ...     False   False            False
+7        False         False     False  ...     False   False            False
+8        False         False     False  ...     False   False            False
+9        False         False     False  ...     False   False             True
+10       False         False     False  ...     False   False            False
+11       False         False      True  ...      True   False            False
+12        True         False     False  ...     False   False            False
+13       False         False     False  ...     False   False            False
+14       False         False     False  ...     False   False            False
+15        True         False     False  ...     False   False            False
+16       False         False     False  ...     False   False             True
+17       False         False     False  ...     False   False            False
+18       False         False     False  ...     False   False             True
+19       False         False     False  ...     False   False            False
+20       False         False     False  ...     False   False            False
+21       False         False     False  ...     False   False             True
+22       False         False      True  ...     False   False            False
+23       False         False      True  ...      True   False            False
+24       False         False     False  ...     False   False             True
+25       False         False      True  ...     False   False            False
+26       False          True      True  ...      True    True             True
+27       False          True      True  ...      True    True             True
+28       False          True      True  ...      True    True             True
+29       False          True      True  ...      True    True             True
+30       False          True      True  ...      True    True             True
+31       False          True      True  ...      True    True             True
+32       False          True      True  ...      True    True             True
+33       False          True      True  ...      True    True             True
+34       False          True      True  ...      True    True             True
+35       False          True      True  ...      True    True             True
+
+[36 rows x 9 columns]
+
+
+Filename : customers.csv 
+
+First 5 Rows : 
+
+   customer_id first_name  last_name  ...  frequency preferred_category  churned
+0          101        Léa       King  ...         26            Macaron    False
+1          102      Chloé      Smith  ...         24              Bread    False
+2          103     Harper   Robinson  ...         22           Pastries    False
+3          104      Ethan  Rodriguez  ...         22            Unknown    False
+4          105        Ava      Allen  ...         38              Bread     True
+
+[5 rows x 16 columns]
+
+Types : 
+
+customer_id              int64
+first_name              object
+last_name               object
+age                    float64
+gender                  object
+postal_code              int64
+email                   object
+phone_number            object
+membership_status       object
+join_date               object
+last_purchase_date      object
+total_spending         float64
+average_order_value    float64
+frequency                int64
+preferred_category      object
+churned                 object
+dtype: object
+
+Missing Value : 
+
+     customer_id  first_name  last_name  ...  frequency  preferred_category  churned
+0          False       False      False  ...      False               False    False
+1          False       False      False  ...      False               False    False
+2          False       False      False  ...      False               False    False
+3          False       False      False  ...      False               False    False
+4          False       False      False  ...      False               False    False
+..           ...         ...        ...  ...        ...                 ...      ...
+715        False       False      False  ...      False                True    False
+716        False       False      False  ...      False               False    False
+717        False       False      False  ...      False               False    False
+718        False       False      False  ...      False               False    False
+719        False       False      False  ...      False               False    False
+
+[720 rows x 16 columns]
+

@@ -1,0 +1,471 @@
+Base URL : https://localhost:7232
+o Products Table: 
+
+ GET /api/products
+Description : Get all products
+Response Example : 
+[
+  {
+    "productId": 1,
+    "productName": "Tarte Tropézienne",
+    "category": "Tarte",
+    "price": 6,
+    "cost": 3,
+    "description": null,
+    "seasonal": false,
+    "active": true,
+    "introducedDate": "2022-04-13T00:00:00",
+    "ingredients": "Brioche dough, pastry cream, orange blossom water, pearl sugar"
+  },
+  {
+    "productId": 2,
+    "productName": "Tarte Bourdaloue",
+    "category": "Tarte",
+    "price": 7,
+    "cost": 2,
+    "description": null,
+    "seasonal": true,
+    "active": true,
+    "introducedDate": "2023-01-13T00:00:00",
+    "ingredients": "Sweet pastry crust, almond cream, poached pears, almond flakes"
+  }
+]
+-------------------------------------------------------------------------------------------------------------------------
+  GET /api/products/{id}
+Description : Get one product by ID 
+Example : /api/products/1
+Response Example : 
+{
+  "productId": 1,
+  "productName": "Tarte Tropézienne",
+  "category": "Tarte",
+  "price": 6,
+  "cost": 3,
+  "description": null,
+  "seasonal": false,
+  "active": true,
+  "introducedDate": "2022-04-13T00:00:00",
+  "ingredients": "Brioche dough, pastry cream, orange blossom water, pearl sugar"
+}
+-------------------------------------------------------------------------------------------------------------------------
+ POST /api/products
+Description : Add new product 
+Response Body :  (* productId is get generated auto. Don't change productId.*)
+{
+  "productId": 0,     
+  "productName": "Test",
+  "category": "Tarte",
+  "price": 10,
+  "cost": 5,
+  "description": "Test add new product.",
+  "seasonal": true,
+  "active": true,
+  "introducedDate": "2025-03-18",
+  "ingredients": ""
+}
+
+Responsse Example(Created 201) :
+{
+  "productId": 31,
+  "productName": "Test",
+  "category": "Tarte",
+  "price": 10,
+  "cost": 5,
+  "description": "Test add new product.",
+  "seasonal": true,
+  "active": true,
+  "introducedDate": "2025-03-18T00:00:00",
+  "ingredients": ""
+}
+-------------------------------------------------------------------------------------------------------------------------
+ PUT /api/products/{id}
+Description : Change product by ID 
+Response Body : 
+{
+  "productId": 31,
+  "productName": "TestEdit",
+  "category": "Tarte",
+  "price": 10,
+  "cost": 5,
+  "description": "Test add new product.",
+  "seasonal": true,
+  "active": true,
+  "introducedDate": "2025-03-18T00:00:00",
+  "ingredients": ""
+}
+
+Response Example (Edited Body 200) :
+{
+  "productId": 31,
+  "productName": "TestEdit",
+  "category": "Tarte",
+  "price": 10,
+  "cost": 5,
+  "description": "Test add new product.",
+  "seasonal": true,
+  "active": true,
+  "introducedDate": "2025-03-18T00:00:00",
+  "ingredients": ""
+}
+-------------------------------------------------------------------------------------------------------------------------
+ DELETE /api/products/{id}
+Description : Remove product by ID 
+Example : /api/products/31
+Response : (Nocontent Deleted 204)
+-------------------------------------------------------------------------------------------------------------------------
+
+o Customers Table:
+ 
+ GET /api/customers
+Description : Get all customers
+Response Example : 
+[
+  {
+    "customerId": 101,
+    "firstName": "LÃ©a",
+    "lastName": "King",
+    "age": 23,
+    "gender": "M",
+    "postalCode": "69003",
+    "email": "lking@orange.fr",
+    "phoneNumber": "+33765451688",
+    "membershipStatus": "Basic",
+    "joinDate": "2023-09-16",
+    "lastPurchaseDate": "2023-09-11",
+    "totalSpending": 205,
+    "averageOrderValue": 7,
+    "frequency": "26",
+    "preferredCategory": "Macaron",
+    "churned": false
+  },
+  {
+    "customerId": 102,
+    "firstName": "ChloÃ©",
+    "lastName": "Smith",
+    "age": 31,
+    "gender": "F",
+    "postalCode": "69006",
+    "email": "csmith@hotmail.com",
+    "phoneNumber": "+33527657704",
+    "membershipStatus": "Gold",
+    "joinDate": "2023-09-28",
+    "lastPurchaseDate": "2023-07-20",
+    "totalSpending": 744,
+    "averageOrderValue": 31,
+    "frequency": "24",
+    "preferredCategory": "Bread",
+    "churned": false
+  }
+]
+-------------------------------------------------------------------------------------------------------------------------
+ GET /api/customers/{id}
+Description : Get one customer by ID
+Example : /api/customers/1
+Response Example : 
+{
+    "customerId": 101,
+    "firstName": "LÃ©a",
+    "lastName": "King",
+    "age": 23,
+    "gender": "M",
+    "postalCode": "69003",
+    "email": "lking@orange.fr",
+    "phoneNumber": "+33765451688",
+    "membershipStatus": "Basic",
+    "joinDate": "2023-09-16",
+    "lastPurchaseDate": "2023-09-11",
+    "totalSpending": 205,
+    "averageOrderValue": 7,
+    "frequency": "26",
+    "preferredCategory": "Macaron",
+    "churned": false
+ }
+-------------------------------------------------------------------------------------------------------------------------
+ POST /api/customers
+Description : Add new customer 
+Response Body (*customerId is get generated auto. don't change customerId.*): 
+{
+  "customerId": 0,
+  "firstName": "Somchai",
+  "lastName": "Somying",
+  "age": 20,
+  "gender": "M",
+  "postalCode": "69003",
+  "email": "Example@gmail.com",
+  "phoneNumber": "+33765451688",
+  "membershipStatus": "Basic",
+  "joinDate": "2025-03-18",
+  "lastPurchaseDate": "2025-03-18",
+  "totalSpending": 200,
+  "averageOrderValue": 7,
+  "frequency": "26",
+  "preferredCategory": "Macaron",
+  "churned": true
+}
+
+Response Example (Created):
+{
+  "customerId": 821,
+  "firstName": "Somchai",
+  "lastName": "Somying",
+  "age": 20,
+  "gender": "M",
+  "postalCode": "69003",
+  "email": "Example@gmail.com",
+  "phoneNumber": "+33765451688",
+  "membershipStatus": "Basic",
+  "joinDate": "2025-03-18",
+  "lastPurchaseDate": "2025-03-18",
+  "totalSpending": 200,
+  "averageOrderValue": 7,
+  "frequency": "26",
+  "preferredCategory": "Macaron",
+  "churned": true
+}
+-------------------------------------------------------------------------------------------------------------------------
+ PUT /api/customers/{id}
+Description : Change customer by ID 
+Response Body : 
+{
+  "customerId": 821,
+  "firstName": "SomchaiEdit",
+  "lastName": "SomyingEdit",
+  "age": 20,
+  "gender": "M",
+  "postalCode": "69003",
+  "email": "Example@gmail.com",
+  "phoneNumber": "+33765451688",
+  "membershipStatus": "Basic",
+  "joinDate": "2025-03-18",
+  "lastPurchaseDate": "2025-03-18",
+  "totalSpending": 200,
+  "averageOrderValue": 7,
+  "frequency": "26",
+  "preferredCategory": "Macaron",
+  "churned": true
+}
+
+Response Example (Edited):
+{
+  "customerId": 821,
+  "firstName": "SomchaiEdit",
+  "lastName": "SomyingEdit",
+  "age": 20,
+  "gender": "M",
+  "postalCode": "69003",
+  "email": "Example@gmail.com",
+  "phoneNumber": "+33765451688",
+  "membershipStatus": "Basic",
+  "joinDate": "2025-03-18",
+  "lastPurchaseDate": "2025-03-18",
+  "totalSpending": 200,
+  "averageOrderValue": 7,
+  "frequency": "26",
+  "preferredCategory": "Macaron",
+  "churned": true
+}
+-------------------------------------------------------------------------------------------------------------------------
+o Orders Table:
+ 
+ GET /api/orders
+Description : Get all orders 
+Response Example : 
+[
+  {
+    "transactionId": 269,
+    "customerId": 101,
+    "orderDate": "2024-05-25T00:00:00",
+    "totalAmount": 25,
+    "status": "Pending",
+    "paymentMethod": "Credit Card",
+    "channel": "In-store",
+    "storeId": 3,
+    "promotionId": 0,
+    "discountAmount": 0,
+    "customer": {
+      "customerId": 101,
+      "firstName": "LÃ©a",
+      "lastName": "King",
+      "age": 23,
+      "gender": "M",
+      "postalCode": "69003",
+      "email": "lking@orange.fr",
+      "phoneNumber": "+33765451688",
+      "membershipStatus": "Basic",
+      "joinDate": "2023-09-16",
+      "lastPurchaseDate": "2023-09-11",
+      "totalSpending": 205,
+      "averageOrderValue": 7,
+      "frequency": "26",
+      "preferredCategory": "Macaron",
+      "churned": false
+    }
+  },
+  {
+    "transactionId": 172,
+    "customerId": 103,
+    "orderDate": "2023-12-15T00:00:00",
+    "totalAmount": 11,
+    "status": "Pending",
+    "paymentMethod": "Cash",
+    "channel": "In-store",
+    "storeId": 3,
+    "promotionId": 0,
+    "discountAmount": 0,
+    "customer": {
+      "customerId": 103,
+      "firstName": "Harper",
+      "lastName": "Robinson",
+      "age": 38,
+      "gender": "M",
+      "postalCode": "69006",
+      "email": "harperr@yahoo.com",
+      "phoneNumber": "+33148254771",
+      "membershipStatus": "Basic",
+      "joinDate": "2022-01-25",
+      "lastPurchaseDate": "2023-11-12",
+      "totalSpending": 929,
+      "averageOrderValue": 42,
+      "frequency": "22",
+      "preferredCategory": "Pastries",
+      "churned": false
+    }
+  }
+]
+-------------------------------------------------------------------------------------------------------------------------
+ GET /api/orders/{id} 
+Description : Get one order by ID
+Example : /api/orders/1
+Response Example : 
+{
+  "transactionId": 1,
+  "customerId": 541,
+  "orderDate": "2024-04-11T00:00:00",
+  "totalAmount": 21,
+  "status": "Completed",
+  "paymentMethod": "Cash",
+  "channel": "Online",
+  "storeId": 0,
+  "promotionId": 0,
+  "discountAmount": 0,
+  "customer": {
+    "customerId": 541,
+    "firstName": "Henry",
+    "lastName": "Durand",
+    "age": 50,
+    "gender": "M",
+    "postalCode": "69001",
+    "email": "henry_durand@laposte.net",
+    "phoneNumber": "+33625824307",
+    "membershipStatus": "Gold",
+    "joinDate": "2023-06-09",
+    "lastPurchaseDate": "2023-09-13",
+    "totalSpending": 280,
+    "averageOrderValue": 6,
+    "frequency": "46",
+    "preferredCategory": "Macaron",
+    "churned": false
+  }
+}
+-------------------------------------------------------------------------------------------------------------------------
+ POST /api/orders
+Description : Add new order 
+Response Body (*TransactionId is get generated auto.don't choose TransactionId and Don't enter Information of Customer.You just enter CustomerId.*) :
+{
+  "transactionId": 0,
+  "customerId": 101,
+  "orderDate": "2025-03-18",
+  "totalAmount": 10,
+  "status": "Pending",
+  "paymentMethod": "Cash",
+  "channel": "Online",
+  "storeId": 0,
+  "promotionId": 0,
+  "discountAmount": 0,
+  "customer": {
+    "customerId": 0,
+    "firstName": "string",
+    "lastName": "string",
+    "age": 0,
+    "gender": "M",
+    "postalCode": "string",
+    "email": "string",
+    "phoneNumber": "string",
+    "membershipStatus": "string",
+    "joinDate": "2025-03-18",
+    "lastPurchaseDate": "2025-03-18",
+    "totalSpending": 0,
+    "averageOrderValue": 0,
+    "frequency": "string",
+    "preferredCategory": "string",
+    "churned": true
+  }
+}
+
+Response Example(Created):
+{
+  "transactionId": 25004,
+  "customerId": 101,
+  "orderDate": "2025-03-18T00:00:00",
+  "totalAmount": 10,
+  "status": "Pending",
+  "paymentMethod": "Cash",
+  "channel": "Online",
+  "storeId": 0,
+  "promotionId": 0,
+  "discountAmount": 0,
+  "customer": {
+    "customerId": 101,
+    "firstName": "LÃ©a",
+    "lastName": "King",
+    "age": 23,
+    "gender": "M",
+    "postalCode": "69003",
+    "email": "lking@orange.fr",
+    "phoneNumber": "+33765451688",
+    "membershipStatus": "Basic",
+    "joinDate": "2023-09-16",
+    "lastPurchaseDate": "2023-09-11",
+    "totalSpending": 205,
+    "averageOrderValue": 7,
+    "frequency": "26",
+    "preferredCategory": "Macaron",
+    "churned": false
+  }
+}
+-------------------------------------------------------------------------------------------------------------------------
+ PUT /api/orders/{id}/complete 
+Description : Finish order by ID
+Example :  /api/orders/25003/complete
+Response Example (Edited) :
+{
+  "transactionId": 25003,
+  "customerId": 101,
+  "orderDate": "2025-03-17T15:48:08.777",
+  "totalAmount": 0,
+  "status": "Completed",
+  "paymentMethod": "string",
+  "channel": "string",
+  "storeId": 0,
+  "promotionId": 0,
+  "discountAmount": 0,
+  "customer": null
+}
+-------------------------------------------------------------------------------------------------------------------------
+ PUT /api/orders/{id}/cancel
+Description : Cancel order by ID
+Example : /api/orders/25004/cancel
+Response Example (Edited) :
+{
+  "transactionId": 25004,
+  "customerId": 101,
+  "orderDate": "2025-03-18T00:00:00",
+  "totalAmount": 10,
+  "status": "Cancelled",
+  "paymentMethod": "Cash",
+  "channel": "Online",
+  "storeId": 0,
+  "promotionId": 0,
+  "discountAmount": 0,
+  "customer": null
+}

@@ -1,0 +1,170 @@
+-------------------------------------------GET---------------------------------------------
+Get https://localhost/api/v1/customer/  //Retrieve all customer information
+Request Parameters:
+- GET:
+  - id (optional, integer): If provided, returns details of a specific customer
+
+Response Data (JSON):
+- GET (all customers):
+[
+  {
+    "CustomerID": 1,
+    "FirstName": "John",
+    "LastName": "Doe",
+    "Email": "john@example.com",
+    "Phone": "+33123456789",
+    "LoyaltyPoints": 100,
+    "RegistrationDate": "2023-01-15"
+  },
+  {
+    "CustomerID": 2,
+    "FirstName": "Jane",
+    "LastName": "Smith",
+    "Email": "jane@example.com",
+    "Phone": "+33987654321",
+    "LoyaltyPoints": 150,
+    "RegistrationDate": "2023-02-20"
+  }
+  Response: Error
+  {
+    "statusCode" : 500
+    "error" : "Unexpected server error"
+  }
+]
+
+-------------------------------------------GET-ONE---------------------------------------------
+Get https://localhost/api/v1/customer/{id}  //Retrieve one customer information by CustomerID
+Request Parameters:
+- GET:
+  - id (optional, integer): If provided, returns details of a specific customer
+
+Response Data (JSON):
+- GET (single customer):
+{
+  "CustomerID": 1,
+  "FirstName": "John",
+  "LastName": "Doe",
+  "Email": "john@example.com",
+  "Phone": "+33123456789",
+  "LoyaltyPoints": 100,
+  "RegistrationDate": "2023-01-15"
+}
+Response: Not Found
+  {
+    "statusCode" : 404
+    "error" : "Not Found"
+    "errorMessage" : "CustomerID Not Found."
+  }
+
+-------------------------------------------POST--------------------------------------------
+-Post https://localhost/api/v1/customer //Create a new customer
+Request Parameters:
+  - FirstName (string, required, max 50 characters)
+  - LastName (string, required, max 50 characters)
+  - Email (string, required, max 100 characters, must be unique)
+  - Phone (string, optional, max 20 characters)
+  - LoyaltyPoints (integer, optional, non-negative)
+  - RegistrationDate (date, required, YYYY-MM-DD format)
+
+Response Data (JSON):
+- POST (new customer):
+{
+  "CustomerID": 1,
+  "FirstName": "John",
+  "LastName": "Doe",
+  "Email": "john@example.com",
+  "Phone": "+33123456789",
+  "LoyaltyPoints": 100,
+  "RegistrationDate": "2023-01-15"
+}
+Response : Conflict
+  {
+    "statusCode" : 400
+    "errorMessage" : "Invalid input parameters or data types"
+  }
+Response: Bad Request
+  {
+    "statusCode" : 409
+    "errorMessage" : "Email already exists"
+  }
+Response: Internal Server Error
+  {
+    "statusCode" : 500
+    "error" : "Unexpected server error"
+  }
+Response: Success
+  {
+    "statusCode" : 200
+    "message" : "Create Success."
+    "CustomerID" : 1
+  }
+
+-------------------------------------------PUT--------------------------------------------
+-Put https://localhost/api/v1/customer/{id} //Edit customer
+Request Parameters:
+- PUT:
+  - id (optional, integer): The ID of the customer to edit
+  - FirstName (string, required, max 50 characters)
+  - LastName (string, required, max 50 characters)
+  - Email (string, required, max 100 characters, must be unique)
+  - Phone (string, optional, max 20 characters)
+  - LoyaltyPoints (integer, optional, non-negative)
+  - RegistrationDate (date, required, YYYY-MM-DD format)
+
+Response Data (JSON):
+- PUT (CustomerID):
+{
+  "CustomerID": 1,
+  "FirstName": "John",
+  "LastName": "Doe",
+  "Email": "john@example.com",
+  "Phone": "+33123456789",
+  "LoyaltyPoints": 100,
+  "RegistrationDate": "2023-01-15"
+}
+Response: Not Found
+  {
+    "statusCode" : 404
+    "error" : "Not Found"
+    "errorMessage" : "CustomerID Not Found."
+  }
+Response: Bad Request
+  {
+    "statusCode" : 409
+    "errorMessage" : "Email already exists"
+  }
+Response: Internal Server Error
+  {
+    "statusCode" : 500
+    "error" : "Unexpected server error"
+  }
+Response: Success
+  {
+    "statusCode" : 200
+    "message" : "Edit Success."
+  }
+
+
+-------------------------------------------DELETE--------------------------------------------
+-Delete https://localhost/api/v1/customer/{id} //Delete customer
+Request Parameters:
+- DELETE:
+  - id (integer, required): The ID of the customer to delete
+
+Response Data (JSON):
+- PUT (CustomerID):
+{
+  "CustomerID": 1,
+}
+Response: Not Found
+  {
+    "statusCode" : 404
+    "error" : "Not Found"
+    "errorMessage" : "CustomerID Not Found."
+  }
+Response: Success
+  {
+    "statusCode" : 200
+    "message" : "Delete Success."
+  }
+

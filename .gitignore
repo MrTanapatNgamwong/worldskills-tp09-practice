@@ -1,0 +1,32 @@
+# build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+
+# python
+__pycache__/
+*.pyc
+env/
+env1/
+.venv/
+
+# packages / artifacts
+packages/
+nuget/
+*.zip
+*.rar
+
+# local config ที่มีข้อมูลเชื่อมต่อจริง
+appsettings.Local.json
+Session3_DatabaseCredentials*.txt
+
+# data ของโจทย์ (ไม่เผยแพร่ซ้ำ)
+*.sql
+customers.csv
+products.csv
+sales_transactions.csv
+*_cleaned.csv

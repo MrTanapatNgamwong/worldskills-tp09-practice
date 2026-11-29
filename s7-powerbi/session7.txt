@@ -1,0 +1,30 @@
+----------------------------------------------------------------------------------------------Website Analytics----------------------------------------------------------------------
+SET IDENTITY_INSERT WebsiteAnalytics ON;
+
+INSERT INTO WebsiteAnalytics (AnalyticsId, Date, PageViews, UniqueVisitors, BounceRate, AverageSessionDuration)
+SELECT AnalyticsId, 
+       Date, 
+       IIF(PageViews >= 0, PageViews, 0) AS PageViews, 
+       IIF(UniqueVisitors >= 0, UniqueVisitors, 0) AS UniqueVisitors, 
+       IIF(BounceRate >= 0 AND BounceRate <= 100, BounceRate, 0) AS BounceRate, 
+       AverageSessionDuration
+FROM website_analytics
+
+SET IDENTITY_INSERT WebsiteAnalytics OFF; 
+
+
+----------------------------------------------------------------------------------------------Website Analytics----------------------------------------------------------------------
+Set Identity_insert LoyaltyProgramHistory ON;
+INSERT INTO LoyaltyProgramHistory(HistoryId , CustomerId , Action , Points , Timestamp)
+SELECT HistoryId , CustomerId , Action , Points , Timestamp FROM loyalty_program_history
+WHERE Action<>'Current Tier'
+
+Set Identity_insert LoyaltyProgramHistory OFF;
+
+
+
+----------------------------------------------------------------------------------------------Feedback----------------------------------------------------------------------
+Set Identity_insert CustomerFeedback on;
+INSERT INTO CustomerFeedback(FeedbackId , CustomerId , Rating , Comment , DateSubmitted)
+SELECT FeedbackId , CustomerId , Rating , Comment , DateSubmitted FROM customer_feedback
+Set Identity_insert CustomerFeedback off;
